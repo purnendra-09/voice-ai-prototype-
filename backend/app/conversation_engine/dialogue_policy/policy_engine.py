@@ -195,7 +195,7 @@ class DialoguePolicyEngine:
                     "ACKNOWLEDGE_INTEREST",
                     "QUESTION_ANSWERING",
                     "POSITIVE",
-                    "Sare andi. Mee family member ki ee camp gurinchi cheppagalara? Free check-up mariyu free homeo medicines untayi.",
+                    "Sare andi. Mee family member ki ee camp gurinchi cheppagalara? Free check-up mariyu free guidance materials untayi.",
                     avoid,
                     required_facts,
                     forbidden,
@@ -331,7 +331,7 @@ class DialoguePolicyEngine:
         return {
             "hospital_name": raw.get("hospital_name") or "Demo Voice Organization",
             "campaign_date": raw.get("campaign_date") or "Sample Date",
-            "offer": raw.get("offer") or "Free check-up and free homeo medicines",
+            "offer": raw.get("offer") or "Free check-up and free guidance materials",
         }
 
     def _latest_patient_message(self, history: List[Dict[str, str]]) -> str:

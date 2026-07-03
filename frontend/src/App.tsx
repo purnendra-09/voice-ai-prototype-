@@ -162,7 +162,7 @@ export function App() {
     const anchor = document.createElement("a");
     const date = new Date().toISOString().slice(0, 10);
     anchor.href = url;
-    anchor.download = `homeo-pills-training-${date}.txt`;
+    anchor.download = `ai-voice-mvp-training-${date}.txt`;
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();

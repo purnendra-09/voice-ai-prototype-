@@ -28,7 +28,7 @@ class TeluguPhraseLibrary:
         ],
         "explanation": [
             "Sample Date na free health camp undi.",
-            "Free check-up mariyu free homeo medicines untayi.",
+            "Free check-up mariyu free guidance materials untayi.",
             "Hospital team akkada guide chestaru.",
         ],
         "confirmation": [

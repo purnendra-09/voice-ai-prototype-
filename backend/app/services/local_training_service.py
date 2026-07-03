@@ -1,4 +1,4 @@
-from datetime import datetime
+﻿from datetime import datetime
 from typing import Any, Dict, List, Optional
 import time
 import uuid
@@ -212,7 +212,7 @@ class LocalTrainingService:
                 campaign_context={
                     "campaign": lead.get("campaign") or session.get("campaign_id"),
                     "campaign_date": raw.get("campaign_date") or "Sample Date",
-                    "offer": raw.get("offer") or "Free check-up and free homeo medicines",
+                    "offer": raw.get("offer") or "Free check-up and free guidance materials",
                 },
                 transcript=self._transcript(session["messages"]),
             )
@@ -250,7 +250,7 @@ class LocalTrainingService:
         lead = session.get("lead") or {}
         raw = lead.get("raw") or {}
         campaign_date = raw.get("campaign_date") or "Sample Date"
-        if not self._is_homeo_campaign(lead, session.get("prompt_key")):
+        if not self._is_demo_campaign(lead, session.get("prompt_key")):
             return None
 
         if self._is_wrong_number(latest):
@@ -264,15 +264,15 @@ class LocalTrainingService:
         if self._asks_trust(latest):
             return "Avunu andi, Demo Voice Organization campaign kosam call chestunnanu. Sample Date free health camp gurinchi invite cheyyadaniki call chesanu."
         if self._mentions_family(latest):
-            return "Sare andi. Mee family member ki ee camp gurinchi cheppagalara? Free check-up mariyu free homeo medicines untayi."
+            return "Sare andi. Mee family member ki ee camp gurinchi cheppagalara? Free check-up mariyu free guidance materials untayi."
         if self._asks_location(latest):
             return f"Camp ekkada jarugutundo naaku ippudu clear details levu andi. Hospital team exact place share chestaru. {campaign_date} camp ki ravadaniki meeku interest unda?"
         if self._asks_timing(latest):
             return f"Camp time naaku ippudu clear ga available ledu andi. Hospital team correct time confirm chestaru. Meeru {campaign_date} ravagalara?"
         if self._asks_cost(latest):
-            return "Avunu andi, free health check-up mariyu free homeo medicines untayi. Meeru attend avvagalara?"
+            return "Avunu andi, free health check-up mariyu free guidance materials untayi. Meeru attend avvagalara?"
         if self._asks_medicine(latest):
-            return "Free homeo medicines untayi andi, kani medicine details doctor check chesaka cheptaru. Meeru camp ki ravadaniki interested aa?"
+            return "Free guidance materials untayi andi, kani medicine details doctor check chesaka cheptaru. Meeru camp ki ravadaniki interested aa?"
         if self._asks_medical_advice(latest):
             return "Aa medical doubt ki doctor ni consult cheyyadam best andi. Camp lo hospital team guide chestaru. Meeru attend avvagalara?"
         if "busy" in latest or "later" in latest:
@@ -287,7 +287,7 @@ class LocalTrainingService:
             return self._opening_message(session.get("lead") or {})
         latest = user_messages[-1]["content"].lower()
         lead = session.get("lead") or {}
-        is_homeo = self._is_homeo_campaign(lead, session.get("prompt_key"))
+        is_demo = self._is_demo_campaign(lead, session.get("prompt_key"))
         raw = lead.get("raw") or {}
         campaign_date = raw.get("campaign_date") or "Sample Date"
         if self._is_wrong_number(latest):
@@ -301,22 +301,22 @@ class LocalTrainingService:
         if self._asks_trust(latest):
             return "Avunu andi, Demo Voice Organization campaign kosam call chestunnanu. Sample Date free health camp gurinchi invite cheyyadaniki call chesanu."
         if self._mentions_family(latest):
-            return "Sare andi. Mee family member ki ee camp gurinchi cheppagalara? Free check-up mariyu free homeo medicines untayi."
+            return "Sare andi. Mee family member ki ee camp gurinchi cheppagalara? Free check-up mariyu free guidance materials untayi."
         if self._asks_location(latest):
             return f"Camp ekkada jarugutundo naaku ippudu clear details levu andi. Hospital team exact place share chestaru. {campaign_date} camp ki ravadaniki meeku interest unda?"
         if self._asks_timing(latest):
             return f"Camp time naaku ippudu clear ga available ledu andi. Hospital team correct time confirm chestaru. Meeru {campaign_date} ravagalara?"
         if self._asks_cost(latest):
-            return "Avunu andi, free health check-up mariyu free homeo medicines untayi. Meeru attend avvagalara?"
+            return "Avunu andi, free health check-up mariyu free guidance materials untayi. Meeru attend avvagalara?"
         if self._asks_medicine(latest):
-            return "Free homeo medicines untayi andi, kani medicine details doctor check chesaka cheptaru. Meeru camp ki ravadaniki interested aa?"
+            return "Free guidance materials untayi andi, kani medicine details doctor check chesaka cheptaru. Meeru camp ki ravadaniki interested aa?"
         if self._asks_medical_advice(latest):
             return "Aa medical doubt ki doctor ni consult cheyyadam best andi. Camp lo hospital team guide chestaru. Meeru attend avvagalara?"
         if "busy" in latest or "later" in latest:
             return "Parledandi. Meeku eppudu callback cheyyali?"
         if "appointment" in latest or "interested" in latest or "yes" in latest:
-            if is_homeo:
-                return f"Chala bagundi andi. {campaign_date} free health camp lo free check-up mariyu free homeo medicines untayi. Meeru attend avvagalara?"
+            if is_demo:
+                return f"Chala bagundi andi. {campaign_date} free health camp lo free check-up mariyu free guidance materials untayi. Meeru attend avvagalara?"
             return "Chala bagundi andi. Maa hospital team follow-up chestaru. Meeku callback kavala?"
         if "no" in latest or "not interested" in latest or "vaddu" in latest:
             return "Parledandi. Mee time ki thanks andi. Future lo avasaram unte Demo Voice Organization team ni contact cheyyandi."
@@ -324,12 +324,12 @@ class LocalTrainingService:
             return "Sorry andi. Inconvenience ki kshaminchandi. Dhanyavadalu."
         if "pain" in latest or "urgent" in latest or "emergency" in latest:
             return "Immediate attention avasaram undachu andi. Dayachesi nearest hospital leda 108 ni contact cheyyandi."
-        if is_homeo:
+        if is_demo:
             return f"Artham ayindi andi. {campaign_date} free health camp ki ravadaniki interest unda?"
         return "Artham ayindi andi. Ee hospital campaign gurinchi interest unda?"
 
     def _opening_message(self, lead: Dict[str, Any]) -> str:
-        if self._is_homeo_campaign(lead):
+        if self._is_demo_campaign(lead):
             return "Namaskaram andi! Nenu Demo Voice Organization nundi maatladutunnanu. Mee tho oka nimisham maatladacha?"
 
         name = lead.get("patient_name") or "andi"
@@ -364,19 +364,19 @@ class LocalTrainingService:
         row_number: Optional[int],
         prompt_key: str,
     ) -> Dict[str, Any]:
-        is_homeo = "homeo" in (campaign_id or "").lower() or prompt_key == "demo_voice_campaign"
-        campaign = "Demo Voice Outreach" if is_homeo else campaign_id
-        hospital_name = "Demo Voice Organization" if is_homeo else "Hospital Campaign Team"
+        is_demo = "demo support" in (campaign_id or "").lower() or prompt_key == "demo_voice_campaign"
+        campaign = "Demo Voice Outreach" if is_demo else campaign_id
+        hospital_name = "Demo Voice Organization" if is_demo else "Hospital Campaign Team"
         raw = {"source": "local_training_fallback", "hospital_name": hospital_name}
-        if is_homeo:
+        if is_demo:
             raw.update(
                 {
                     "campaign_date": "Sample Date",
                     "campaign_message": (
                         "Sample Date na maa Demo Voice Organization free health camp conduct chesthundi. "
-                        "Free check-up mariyu free homeo medicines untayi."
+                        "Free check-up mariyu free guidance materials untayi."
                     ),
-                    "offer": "Free check-up and free homeo medicines",
+                    "offer": "Free check-up and free guidance materials",
                     "region": "Demo Region",
                 }
             )
@@ -391,11 +391,11 @@ class LocalTrainingService:
             "priority": "High",
             "status": "Local Training",
             "call_attempts": 0,
-            "assigned_agent": "Demo Voice Campaign Executive" if is_homeo else "AI Campaign Bot",
+            "assigned_agent": "Demo Voice Campaign Executive" if is_demo else "AI Campaign Bot",
             "raw": raw,
         }
 
-    def _is_homeo_campaign(
+    def _is_demo_campaign(
         self,
         lead: Dict[str, Any],
         prompt_key: Optional[str] = None,
@@ -412,7 +412,7 @@ class LocalTrainingService:
             ]
             if value
         ).lower()
-        return "homeo pills" in text or "homeo_pills" in text
+        return "demo voice" in text or "demo_voice" in text
 
     def _patient_confirmed_attendance(self, text: str) -> bool:
         confirmations = [
@@ -446,7 +446,7 @@ class LocalTrainingService:
         return any(token in text for token in tokens)
 
     def _asks_trust(self, text: str) -> bool:
-        tokens = ["hospital nundi", "hospital aa", "meeru hospital", "are you from hospital", "homeo pills nundi"]
+        tokens = ["hospital nundi", "hospital aa", "meeru hospital", "are you from hospital", "demo organization nundi"]
         return any(token in text for token in tokens)
 
     def _mentions_family(self, text: str) -> bool:
@@ -466,7 +466,7 @@ class LocalTrainingService:
         return any(token in text for token in tokens)
 
     def _asks_medicine(self, text: str) -> bool:
-        tokens = ["medicine", "medicines", "tablet", "pills", "mandulu", "homeo medicine"]
+        tokens = ["medicine", "medicines", "tablet", "pills", "mandulu", "guidance material"]
         return any(token in text for token in tokens)
 
     def _asks_medical_advice(self, text: str) -> bool:
@@ -479,3 +479,4 @@ class LocalTrainingService:
             speaker = "AI Caller" if message["role"] == "assistant" else "Patient"
             lines.append(f"{speaker}: {message['content']}")
         return "\n".join(lines)
+

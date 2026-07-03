@@ -27,7 +27,7 @@ class PolicyRuleEngine:
         known_facts = {
             "hospital_name": hospital_name,
             "campaign_date": campaign_date,
-            "offer": campaign_details.get("offer") or "Free check-up and free homeo medicines",
+            "offer": campaign_details.get("offer") or "Free check-up and free guidance materials",
         }
         forbidden = ["venue", "exact timings", "doctors", "address", "phone number"]
         questions = self._questions_for_intent(intent)
@@ -74,7 +74,7 @@ class PolicyRuleEngine:
         known_facts = {
             "hospital_name": hospital_name,
             "campaign_date": campaign_date,
-            "offer": campaign_details.get("offer") or "Free check-up and free homeo medicines",
+            "offer": campaign_details.get("offer") or "Free check-up and free guidance materials",
         }
         return PolicyPlan(
             current_state=memory.current_state,
@@ -158,7 +158,7 @@ class PolicyRuleEngine:
         entities: Dict[str, Any],
     ) -> Optional[str]:
         if intent == "INTERESTED" and entities.get("family_member"):
-            return "Sare andi. Mee family member ki ee camp gurinchi cheppagalara? Free check-up mariyu free homeo medicines untayi."
+            return "Sare andi. Mee family member ki ee camp gurinchi cheppagalara? Free check-up mariyu free guidance materials untayi."
         if intent == "ASK_CAMPAIGN" and entities.get("trust_check"):
             return f"Avunu andi, {hospital_name} campaign kosam call chestunnanu. {campaign_date} free health camp gurinchi invite cheyyadaniki call chesanu."
         responses = {
@@ -171,8 +171,8 @@ class PolicyRuleEngine:
             "CALLBACK": "Sare andi. Aa time lo callback cheyyadaniki note chestanu. Dhanyavadalu.",
             "ASK_LOCATION": f"Camp ekkada jarugutundo naaku ippudu clear details levu andi. Hospital team exact place share chestaru. {campaign_date} camp ki ravadaniki meeku interest unda?",
             "ASK_TIME": f"Camp time naaku ippudu clear ga available ledu andi. Hospital team correct time confirm chestaru. Meeru {campaign_date} ravagalara?",
-            "ASK_FEE": "Avunu andi, free health check-up mariyu free homeo medicines untayi. Meeru attend avvagalara?",
-            "ASK_MEDICINE": "Free homeo medicines untayi andi, kani medicine details doctor check chesaka cheptaru. Meeru camp ki ravadaniki interested aa?",
+            "ASK_FEE": "Avunu andi, free health check-up mariyu free guidance materials untayi. Meeru attend avvagalara?",
+            "ASK_MEDICINE": "Free guidance materials untayi andi, kani medicine details doctor check chesaka cheptaru. Meeru camp ki ravadaniki interested aa?",
             "ASK_DOCTOR": "Doctor details naaku ippudu clear ga available levu andi. Hospital team akkada guide chestaru.",
             "ASK_CONTACT": "Contact number naaku ippudu clear ga available ledu andi. Hospital team details share chestaru.",
         }

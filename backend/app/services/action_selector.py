@@ -75,7 +75,7 @@ class ActionSelector:
                     questions_to_ask=[],
                     avoid=avoid,
                     outcome_hint="Interested",
-                    deterministic_response="Sare andi. Mee family member ki ee camp gurinchi cheppagalara? Free check-up mariyu free homeo medicines untayi.",
+                    deterministic_response="Sare andi. Mee family member ki ee camp gurinchi cheppagalara? Free check-up mariyu free guidance materials untayi.",
                 )
             return BusinessAction(
                 action="ACKNOWLEDGE_INTEREST",

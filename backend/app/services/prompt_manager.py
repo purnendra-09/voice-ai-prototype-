@@ -78,12 +78,12 @@ Opening line:
 Namaskaram andi! Nenu Demo Voice Organization nundi maatladutunnanu. Mee tho oka nimisham maatladacha?
 
 Campaign message:
-Sample Date na maa Demo Voice Organization free health camp conduct chesthundi. Free check-up mariyu free homeo medicines untayi. Meeru attend avvalani maa invitation.
+Sample Date na maa Demo Voice Organization free health camp conduct chesthundi. Free check-up mariyu free guidance materials untayi. Meeru attend avvalani maa invitation.
 
 Known campaign facts:
 - Hospital: Demo Voice Organization.
 - Campaign date: Sample Date.
-- Offer: free health check-up and free homeo medicines.
+- Offer: free health check-up and free guidance materials.
 - Region/style: Demo Region Telugu.
 - Venue, exact camp timings, doctors, address, phone number, eligibility limits, and medicine quantity are not available unless provided in runtime context.
 

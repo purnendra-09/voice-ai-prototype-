@@ -1,4 +1,4 @@
-from typing import Any, Dict, List
+﻿from typing import Any, Dict, List
 
 from app.conversation_engine.action_repository import get_action_repository
 from app.conversation_engine.action_selector import DatasetActionSelector
@@ -110,20 +110,20 @@ class BusinessActionEngine:
         if action == "ACKNOWLEDGE_INTEREST" and any(
             token in lowered for token in ["amma", "nanna", "father", "mother", "family", "wife", "husband", "kosam"]
         ):
-            return "Sare andi. Mee family member ki ee camp gurinchi cheppagalara? Free check-up mariyu free homeo medicines untayi."
+            return "Sare andi. Mee family member ki ee camp gurinchi cheppagalara? Free check-up mariyu free guidance materials untayi."
         if action == "ANSWER_CAMPAIGN" and any(
-            token in lowered for token in ["hospital nundi", "hospital aa", "meeru hospital", "are you from hospital", "homeo pills nundi"]
+            token in lowered for token in ["hospital nundi", "hospital aa", "meeru hospital", "are you from hospital", "demo organization nundi"]
         ):
             return f"Avunu andi, {hospital} campaign kosam call chestunnanu. {date} free health camp gurinchi invite cheyyadaniki call chesanu."
         responses = {
             "INTRODUCE_CAMPAIGN": f"Namaskaram andi. Nenu {hospital} nundi maatladutunnanu. {date} free health camp gurinchi oka nimisham cheppacha?",
-            "EXPLAIN_CAMPAIGN": f"{date} na free health camp undi andi. Free check-up mariyu free homeo medicines untayi. Meeru attend avvalanukuntunnara?",
+            "EXPLAIN_CAMPAIGN": f"{date} na free health camp undi andi. Free check-up mariyu free guidance materials untayi. Meeru attend avvalanukuntunnara?",
             "ACKNOWLEDGE_INTEREST": "Chaala santosham andi. Mee questions emaina unnaya?",
             "HANDLE_NOT_INTERESTED": "Parledandi. Mee samayam ichinanduku dhanyavadalu andi.",
             "ANSWER_LOCATION": f"Camp ekkada jarugutundo naaku ippudu clear details levu andi. Hospital team exact place share chestaru. {date} camp ki ravadaniki meeku interest unda?",
             "ANSWER_TIME": f"Camp time naaku ippudu clear ga available ledu andi. Hospital team correct time confirm chestaru. Meeru {date} ravagalara?",
             "ANSWER_DOCTOR": "Doctor details naaku ippudu clear ga available levu andi. Hospital team akkada guide chestaru.",
-            "ANSWER_CAMPAIGN": "Free check-up mariyu free homeo medicines untayi andi. Doctor check chesaka team guide chestaru.",
+            "ANSWER_CAMPAIGN": "Free check-up mariyu free guidance materials untayi andi. Doctor check chesaka team guide chestaru.",
             "CONFIRM_ATTENDANCE": f"Chaala santosham andi. {date} camp ki tappakunda randi. {hospital} team akkada guide chestaru. Dhanyavadalu.",
             "OFFER_CALLBACK": "Parledandi. Meeku eppudu callback cheyyali?",
             "END_WRONG_NUMBER": "Kshaminchandi andi. Inconvenience ki sorry. Manchi roju.",
@@ -131,3 +131,4 @@ class BusinessActionEngine:
             "CLOSE_CONVERSATION": "Dhanyavadalu andi. Manchi roju.",
         }
         return responses.get(action)
+

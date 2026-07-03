@@ -23,13 +23,13 @@ class AnswerAssembler:
     def answer_map(self, context: Dict[str, str]) -> Dict[str, str]:
         hospital = context.get("hospital_name") or "Demo Voice Organization"
         campaign_date = context.get("campaign_date") or "Sample Date"
-        offer = context.get("offer") or "Free check-up mariyu free homeo medicines"
+        offer = context.get("offer") or "Free check-up mariyu free guidance materials"
         return {
             "identity": f"Nenu {hospital} nundi campaign executive la maatladutunnanu andi.",
             "purpose": f"{campaign_date} free health camp invite kosam call chesanu andi.",
             "campaign": f"{campaign_date} free health camp undi andi. {offer} untayi.",
             "fee": "Avunu andi, free health check-up untundi.",
-            "medicine": "Free homeo medicines untayi andi, kani doctor check chesaka matrame decide chestaru.",
+            "medicine": "Free guidance materials untayi andi, kani doctor check chesaka matrame decide chestaru.",
             "location": "Venue clear details levu andi. Hospital team exact place share chestaru.",
             "time": "Timing ippudu confirm ga naa daggara ledu andi. Hospital team correct time share chestaru.",
             "doctor": "Doctor details ippudu confirm ga naa daggara levu andi. Hospital team akkada guide chestaru.",

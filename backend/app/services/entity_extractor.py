@@ -1,4 +1,4 @@
-from typing import Any, Dict
+﻿from typing import Any, Dict
 
 
 class EntityExtractor:
@@ -19,6 +19,7 @@ class EntityExtractor:
             entities["family_member"] = "father"
         if any(token in text for token in ["family", "wife", "husband", "kosam"]):
             entities.setdefault("family_member", "family")
-        if any(token in text for token in ["hospital nundi", "hospital aa", "meeru hospital", "are you from hospital", "homeo pills nundi"]):
+        if any(token in text for token in ["hospital nundi", "hospital aa", "meeru hospital", "are you from hospital", "demo organization nundi"]):
             entities["trust_check"] = True
         return entities
+

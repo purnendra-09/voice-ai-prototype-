@@ -98,11 +98,11 @@ class ResponseCritic:
         answers = {
             "identity": "Nenu Demo Voice Organization nundi maatladutunnanu andi.",
             "purpose": "Free health camp gurinchi invite cheyyadaniki call chesanu andi.",
-            "campaign": "Free health camp lo free check-up mariyu homeo medicines untayi andi.",
+            "campaign": "Free health camp lo free check-up mariyu guidance materials untayi andi.",
             "location": "Venue details ippudu confirm ga naa daggara levu andi. Hospital team exact place share chestaru.",
             "time": "Timing ippudu confirm ga naa daggara ledu andi. Hospital team correct time share chestaru.",
             "doctor": "Doctor details ippudu confirm ga naa daggara levu andi. Hospital team akkada guide chestaru.",
-            "medicine": "Free homeo medicines untayi andi, kani doctor check chesaka matrame decide chestaru.",
+            "medicine": "Free guidance materials untayi andi, kani doctor check chesaka matrame decide chestaru.",
             "fee": "Avunu andi, free health check-up untundi.",
             "memory": "Meeru adigina details ni nenu track chestunnanu andi.",
         }

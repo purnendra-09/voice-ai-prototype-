@@ -169,7 +169,7 @@ class ConversationBlackboardEngine:
         return {
             "hospital_name": known.get("hospital_name") or memory.get("hospital_name") or "Demo Voice Organization",
             "campaign_date": known.get("campaign_date") or memory.get("campaign_date") or "Sample Date",
-            "offer": known.get("offer") or memory.get("offer") or "Free check-up mariyu free homeo medicines",
+            "offer": known.get("offer") or memory.get("offer") or "Free check-up mariyu free guidance materials",
         }
 
     def _detect_intent(self, patient_message: str) -> str:

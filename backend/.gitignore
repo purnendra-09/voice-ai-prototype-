@@ -47,7 +47,7 @@ MANIFEST
 logs/
 
 # Credentials (NEVER commit real credentials)
-app/credentials/google-service-account.json
+app/credentials/demo-service-account.json
 secrets/
 
 # OS
