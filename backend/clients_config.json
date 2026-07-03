@@ -1,0 +1,17 @@
+{
+  "demo_voice_client": {
+    "name": "Demo Voice Organization",
+    "location": "Demo Region",
+    "phone": "000-0000000",
+    "hours": "9 AM - 6 PM",
+    "specialties": [
+      "General Inquiry",
+      "Appointment Routing",
+      "Demo Support"
+    ],
+    "language": "English",
+    "timezone": "Asia/Kolkata",
+    "google_sheet_id": "DEMO_GOOGLE_SHEET_ID",
+    "prompt_key": "demo_voice_campaign"
+  }
+}
